@@ -1,19 +1,28 @@
-# sticky
+# Sticky
 
-An ephemeral, minimalist three-circle Venn diagram canvas for dropping pastel sticky-note thoughts.
+A minimalist three-circle Venn diagram sticky-note canvas deployed on Cloudflare Workers at [sticky.dc529687.workers.dev](https://sticky.dc529687.workers.dev).
 
-- **Blank slate per tab**: Every visitor and every new tab gets its own independent, in-memory board with zero server or browser persistence. Closing a tab clears it permanently unless you save a screenshot.
-- **Minimal interface**: Just a soft white page, three overlapping circles, a **clear** dustpan icon, and a **screenshot** camera icon in the top right.
-- **Tactile pastel stickies**: Click anywhere inside a circle (or overlap) to pop up a pastel sticky pad, write your thought, and send it off onto the diagram.
+## Features
 
-## Local Preview
+- **Soft white Venn canvas**: Serene `#FAF9F6` page with three large, fixed overlapping circles in whisper-soft pastel washes and no clutter, menus, or settings.
+- **Pop-up pastel sticky pads**: Click anywhere inside a circle or overlap to open a region-tinted pastel sticky pad, write your thought, and send it off as it shrinks into a compact, readable sticky note where you clicked.
+- **Strictly ephemeral per tab**: Every visitor and every new tab starts with its own blank, in-memory board with zero server or browser persistence — closing the tab clears it permanently unless you save a screenshot.
+- **Tactile note placement**: Reposition placed sticky notes by dragging them anywhere on the diagram, or click a note to reopen and edit it.
+- **Minimal top-right tools**: Only two icons live on the canvas — a **dustpan** to sweep the board clean and a **camera** to download a high-DPI PNG screenshot without the UI buttons.
 
-```bash
-python3 -m http.server 8787 --directory public
-```
+## Controls
 
-Then open `http://localhost:8787`.
+| Input | Action |
+| --- | --- |
+| Click inside a circle | Pop up a pastel sticky pad |
+| `Enter` | Send sticky note onto the diagram |
+| `Shift` + `Enter` | Insert a new line |
+| `Esc` | Dismiss sticky pad |
+| Click placed sticky | Reopen note to edit (clear text to delete) |
+| Drag placed sticky | Reposition note on the canvas |
+| Dustpan icon | Clear all sticky notes |
+| Camera icon | Save high-DPI PNG screenshot |
 
-## Live
+## Deployment
 
-Deployed on Cloudflare Workers at `https://sticky.dc529687.workers.dev`.
+Deployed to Cloudflare Workers (`npx wrangler deploy`) from the `main` branch.
