@@ -1,0 +1,11 @@
+{
+  "name": "sticky",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An ephemeral, minimalist three-circle Venn diagram sticky-note canvas on Cloudflare Workers.",
+  "scripts": {
+    "dev": "python3 -m http.server 8787 --directory public",
+    "deploy": "wrangler deploy"
+  }
+}
